@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NPO法人（仮称）空き家・住まいサポートネット</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.8;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f7;
+      color: #333;
+    }
+    img { max-width: 100%; display: block; }
+
+    header {
+      background: linear-gradient(135deg, #005a6e, #00a0c6);
+      color: #fff;
+      padding: 40px 20px 60px;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      grid-gap: 30px;
+      align-items: center;
+    }
+    @media (max-width: 800px) {
+      .header-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+    header h1 {
+      font-size: 2.2rem;
+      margin: 0 0 10px;
+    }
+    header h1 span {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.8em;
+      margin-bottom: 8px;
+    }
+    header p.lead {
+      font-size: 1.0rem;
+      margin: 10px 0 20px;
+    }
+    .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.6);
+      background: rgba(0,0,0,0.2);
+    }
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      background: #ffd34d;
+      color: #333;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    }
+    .btn.sub {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: none;
+    }
+    .header-visual {
+      background: rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .header-visual img {
+      border-radius: 12px;
+    }
+    .header-visual p {
+      font-size: 0.8rem;
+      margin-top: 8px;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: -30px auto 0;
+      padding: 0 20px 40px;
+    }
+    section {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    }
+    section.nobg {
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+    }
+    h2.section-title {
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-left: 10px;
+      border-left: 4px solid #00a0c6;
+      color: #004655;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      grid-gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 800px) {
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .problem-list ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+    .problem-list li {
+      margin-bottom: 6px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+    }
+    .pill {
+      border-radius: 999px;
+      border: 1px solid #ddd;
+      padding: 3px 10px;
+      background: #f2fbff;
+    }
+
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      grid-gap: 16px;
+      margin-top: 16px;
+    }
+    @media (max-width: 900px) {
+      .three-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .card {
+      border-radius: 12px;
+      padding: 16px;
+      background: #f8fbff;
+      border: 1px solid #d9e6f5;
+    }
+    .card h3 {
+      margin-top: 0;
+      font-size: 1.05rem;
+      color: #004466;
+    }
+    .card p {
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    .process-list {
+      margin-top: 16px;
+    }
+    .process-item {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      grid-gap: 16px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed #ddd;
+    }
+    @media (max-width: 640px) {
+      .process-item {
+        grid-template-columns: 40px 1fr;
+      }
+    }
+    .step-num {
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      background: #00a0c6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.0rem;
+    }
+    .process-item:last-child {
+      border-bottom: none;
+    }
+    .process-item h3 {
+      margin: 0 0 4px;
+      font-size: 1.0rem;
+    }
+    .process-item p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .target-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      grid-gap: 18px;
+      margin-top: 12px;
+    }
+    @media (max-width: 800px) {
+      .target-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .target-card {
+      border-radius: 12px;
+      padding: 14px;
+      background: #fdfdfd;
+      border: 1px solid #e3e3e3;
+    }
+    .target-card h3 {
+      margin-top: 0;
+      font-size: 1.0rem;
+      color: #004655;
+    }
+    .target-card ul {
+      padding-left: 18px;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      grid-gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    iframe {
+      width: 100%;
+      height: 260px;
+      border: none;
+      border-radius: 12px;
+    }
+
+    .news-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+    }
+    .news-list li {
+      padding: 4px 0;
+      border-bottom: 1px dashed #eee;
+    }
+    .news-date {
+      font-size: 0.8rem;
+      color: #888;
+      margin-right: 4px;
+    }
+
+    .contact-box {
+      text-align: center;
+      padding: 24px 16px;
+      border-radius: 16px;
+      background: #004655;
+      color: #fff;
+      margin-top: 10px;
+    }
+    .contact-box p {
+      margin: 4px 0;
+      font-size: 0.9rem;
+    }
+    .contact-channels {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-outline {
+      border-radius: 999px;
+      border: 1px solid #fff;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    footer {
+      background: #002a36;
+      color: #fff;
+      text-align: center;
+      padding: 16px 10px 22px;
+      font-size: 0.8rem;
+      margin-top: 10px;
+    }
+    footer a {
+      color: #fafafa;
+      text-decoration: none;
+    }
+
+    .small-note {
+      font-size: 0.8rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>
+        <span>NPO法人（設立準備中）</span><br>
+        空き家と住まいの不安を、<br>地域の専門家と一緒に解決する。
+      </h1>
+      <p class="lead">
+        「誰に相談してよいかわからない」空き家・老朽化住宅・住環境の悩みを、<br>
+        行政・工務店・専門業者と連携しながら、<strong>中立の立場</strong>でサポートします。
+      </p>
+      <div class="header-badges">
+        <div class="badge">空き家・老朽住宅のワンストップ相談窓口</div>
+        <div class="badge">宮前工務店（柏本部）× カンワース（つくば拠点）</div>
+        <div class="badge">リノベーション・ホウ酸・カビ対策に強いネットワーク</div>
+      </div>
+      <div class="cta-buttons">
+        <a class="btn" href="#contact">
+          無料相談の予約をする
+        </a>
+        <a class="btn sub" href="#about">
+          NPOの活動内容を見る
+        </a>
+      </div>
+    </div>
+    <div class="header-visual">
+      <!-- ここにトップイメージ（空き家・街並み・相談風景など）の写真を差し替えてください -->
+      <img src="images/npo-top-placeholder.jpg" alt="地域の空き家と住まい相談のイメージ写真">
+      <p>▲ 空き家・住まいの相談を、地域の工務店や専門業者と連携してサポートします（イメージ）</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 課題セクション -->
+  <section id="problems">
+    <h2 class="section-title">こんなお悩みを抱えていませんか？</h2>
+    <div class="two-column">
+      <div class="problem-list">
+        <ul>
+          <li>親が住んでいた家が空き家になったが、<strong>どうしていいかわからない</strong></li>
+          <li>築年数が古く、<strong>地震や老朽化が心配</strong>だが、工事費がどのくらいか見当がつかない</li>
+          <li>業者に相談すると、<strong>いきなり工事の話や営業</strong>になってしまいそうで不安</li>
+          <li>行政に相談したが、<strong>実際に動いてくれる窓口が見つからなかった</strong></li>
+          <li>空き家対策の補助金や制度を、<strong>自分で調べる時間と気力がない</strong></li>
+        </ul>
+        <p class="small-note">
+          NPO法人（仮称）空き家・住まいサポートネットは、空き家の所有者・ご家族・地域の工務店・行政など、<br>
+          それぞれの立場をつなぐ<strong>「中立な窓口」</strong>になることを目指しています。
+        </p>
+      </div>
+      <div>
+        <img src="images/npo-problem-placeholder.jpg" alt="空き家と高齢化する地域のイメージ写真">
+        <p class="small-note" style="margin-top:6px;">
+          ▲ 管理されていない空き家は、防犯・景観・災害リスクにもつながります。早めの相談が安心につながります。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NPOの目的・特徴 -->
+  <section id="about">
+    <h2 class="section-title">NPO法人の目的と特徴</h2>
+    <p style="font-size:0.95rem;">
+      本NPOは、<strong>「空き家・住まい・人の暮らし」を切り離さずに考える</strong>ことを目的としています。<br>
+      行政相談だけではカバーしきれない部分と、民間工務店だけでは伝えきれない社会的な部分をつなぎ、<br>
+      地域全体で空き家・住環境の問題に向き合う仕組みづくりを進めていきます。
+    </p>
+
+    <div class="three-grid">
+      <div class="card">
+        <h3>① 中立・非営利の相談窓口</h3>
+        <p>
+          NPOとして、工事ありきではなく<strong>「まずは相談」</strong>からスタートします。<br>
+          必要に応じて、複数の工務店・専門業者の意見を比較しながら進めることも可能です。
+        </p>
+      </div>
+      <div class="card">
+        <h3>② 専門性の高いネットワーク</h3>
+        <p>
+          宮前工務店（柏）・カンワース（つくば）をはじめとした、<br>
+          リノベーション・ホウ酸施工・カビ対策などに強い協力業者が登録。<br>
+          現場レベルの知識にもとづいた提案ができます。
+        </p>
+      </div>
+      <div class="card">
+        <h3>③ 行政・制度との橋渡し</h3>
+        <p>
+          各自治体の空き家対策制度や補助金情報を整理し、<br>
+          相談内容にあわせて<strong>「どの制度が使えそうか」</strong>を一緒に検討します。<br>
+          必要に応じて、行政窓口への相談同行も行います。
+        </p>
+      </div>
+    </div>
+
+    <div class="pill-list">
+      <div class="pill">空き家の利活用</div>
+      <div class="pill">老朽住宅の安全性</div>
+      <div class="pill">高齢者の住まい相談</div>
+      <div class="pill">地域工務店との連携</div>
+      <div class="pill">補助金・制度の情報提供</div>
+    </div>
+  </section>
+
+  <!-- 活動内容 -->
+  <section id="activities">
+    <h2 class="section-title">主な活動内容</h2>
+    <div class="three-grid">
+      <div class="card">
+        <h3>空き家・住まいの無料相談</h3>
+        <p>
+          所有している空き家・実家・賃貸物件などについて、<br>
+          処分・賃貸・リノベーション・解体など、選択肢を整理するお手伝いをします。<br>
+          オンライン相談にも対応予定です。
+        </p>
+      </div>
+      <div class="card">
+        <h3>現地調査・簡易診断</h3>
+        <p>
+          協力工務店や専門業者と連携し、建物の状態・カビやシロアリ・老朽度などを確認。<br>
+          写真・レポートをもとに、優先度の高い対策を整理します。
+        </p>
+      </div>
+      <div class="card">
+        <h3>対策プランの提案とマッチング</h3>
+        <p>
+          そのまま賃貸する・リノベーションする・売却する・解体するなど、<br>
+          ご家族の意向に合わせたプランを一緒に考えます。<br>
+          必要に応じて、信頼できる業者をご紹介します。
+        </p>
+      </div>
+    </div>
+
+    <div class="three-grid">
+      <div class="card">
+        <h3>行政・関係機関との連携</h3>
+        <p>
+          自治体の空き家バンクや支援制度、地域包括支援センター等と連携し、<br>
+          単なる「工事」だけにとどまらない支援につなげます。
+        </p>
+      </div>
+      <div class="card">
+        <h3>協力業者（登録業者）のネットワークづくり</h3>
+        <p>
+          NPOの趣旨に賛同する工務店・専門業者を登録業者として位置づけ、<br>
+          情報共有・勉強会・現場連携を行っていきます。
+        </p>
+      </div>
+      <div class="card">
+        <h3>啓発・セミナー・勉強会</h3>
+        <p>
+          空き家問題・住環境・カビ対策・ホウ酸施工などをテーマに、<br>
+          一般の方向け・工務店向けのセミナーや勉強会を開催予定です。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 対象者 -->
+  <section id="targets">
+    <h2 class="section-title">こんな方にご利用いただきたい窓口です</h2>
+    <div class="target-grid">
+      <div class="target-card">
+        <h3>空き家・実家をお持ちの方</h3>
+        <ul>
+          <li>遠方に住んでいて、実家の管理ができていない</li>
+          <li>将来的に相続が見込まれる家について、今のうちに考えたい</li>
+          <li>売却・賃貸・リノベーションのどれが良いか整理したい</li>
+        </ul>
+      </div>
+      <div class="target-card">
+        <h3>地域の工務店・不動産会社の方</h3>
+        <ul>
+          <li>空き家・相続の相談を受けるが、一社だけでは対応しきれない</li>
+          <li>NPOと連携しながら、地域の空き家問題に取り組みたい</li>
+          <li>カビ・シロアリ・ホウ酸施工など専門分野で協力したい</li>
+        </ul>
+      </div>
+      <div class="target-card">
+        <h3>行政・社会福祉関係者の方</h3>
+        <ul>
+          <li>担当エリア内の空き家に関する相談先を増やしたい</li>
+          <li>高齢者の住まい問題と空き家問題を一体で考えたい</li>
+          <li>地域の工務店・NPOとの連携窓口を探している</li>
+        </ul>
+      </div>
+      <div class="target-card">
+        <h3>その他、住まいのことで不安を感じている方</h3>
+        <ul>
+          <li>カビ・湿気・老朽化など、どこに相談してよいか分からない</li>
+          <li>「こんな相談でも大丈夫？」という段階から話を聞いてほしい</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 相談の流れ -->
+  <section id="flow">
+    <h2 class="section-title">ご相談の流れ</h2>
+    <div class="process-list">
+      <div class="process-item">
+        <div class="step-num">1</div>
+        <div>
+          <h3>お問い合わせ（メール・フォーム・電話）</h3>
+          <p>
+            まずは簡単に状況を教えてください。<br>
+            「実家が空き家になりそう」「既に空き家がある」など、ざっくりした内容で大丈夫です。
+          </p>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="step-num">2</div>
+        <div>
+          <h3>ヒアリング・現状整理</h3>
+          <p>
+            所有者・ご家族の意向、建物の状態、資金面のご希望などを整理します。<br>
+            必要に応じてオンライン面談も可能です。
+          </p>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="step-num">3</div>
+        <div>
+          <h3>現地調査・簡易診断（ご希望の場合）</h3>
+          <p>
+            協力工務店等と連携し、現地で建物の状態を確認します。<br>
+            写真やレポートをもとに、優先度の高い対策をご説明します。
+          </p>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="step-num">4</div>
+        <div>
+          <h3>対策プランのご提案</h3>
+          <p>
+            売却・賃貸・リノベーション・解体など、複数の選択肢を整理してお伝えします。<br>
+            行政制度・補助金が使える場合は、その情報もあわせてご案内します。
+          </p>
+        </div>
+      </div>
+      <div class="process-item">
+        <div class="step-num">5</div>
+        <div>
+          <h3>具体的な実行支援（ご希望の場合）</h3>
+          <p>
+            工務店・不動産会社・専門業者など、信頼できる登録業者をご紹介し、<br>
+            必要に応じてNPOが間に入ってサポートします。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お知らせ -->
+  <section id="news">
+    <h2 class="section-title">お知らせ・活動報告</h2>
+    <ul class="news-list">
+      <li><span class="news-date">2025.○○.○○</span> NPO法人設立準備を開始しました（柏本部・つくば拠点）</li>
+      <li><span class="news-date">2025.○○.○○</span> 空き家・住まい無料相談会（柏市内）開催予定</li>
+      <li><span class="news-date">2025.○○.○○</span> 協力工務店・登録業者の募集をスタートしました</li>
+    </ul>
+    <p class="small-note">
+      ※正式な法人名・設立日・定款内容などは、認証・登記完了後に改めて掲載いたします。
+    </p>
+  </section>
+
+  <!-- 法人概要 -->
+  <section id="outline">
+    <h2 class="section-title">法人概要（予定）</h2>
+    <div class="info-grid">
+      <div>
+        <p><strong>名称：</strong>NPO法人（仮称）空き家・住まいサポートネット</p>
+        <p><strong>本部所在地：</strong>千葉県柏市（宮前工務店エリアを想定）</p>
+        <p><strong>つくば拠点：</strong>茨城県つくば市（株式会社カンワース内）</p>
+        <p><strong>代表理事（予定）：</strong>長妻 氏（宮前工務店）</p>
+        <p><strong>理事（予定）：</strong>手賀 俊行 氏（株式会社カンワース）ほか</p>
+        <p><strong>主な対象分野：</strong>まちづくりの推進、保健・医療・福祉、環境の保全、地域安全 など</p>
+        <p class="small-note">
+          ※上記は検討中の内容を含みます。<br>
+          正式な情報は、所轄庁への認証・法人登記後に公開いたします。
+        </p>
+      </div>
+      <div>
+        <!-- マップはつくば拠点の例として記載。必要に応じて柏本部の地図に変更してください。 -->
+        <iframe src="https://www.google.com/maps?q=305-0045+茨城県つくば市梅園2-1-15&output=embed"></iframe>
+        <p class="small-note" style="margin-top:6px;">
+          ▲ つくば拠点（例）：株式会社カンワース内。<br>
+          本部住所・拠点の詳細は決定後に掲載予定です。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- お問い合わせ -->
+  <section id="contact" class="nobg">
+    <div class="contact-box">
+      <h2 class="section-title" style="border-color:#fff; color:#fff; margin-bottom:10px;">
+        お問い合わせ・ご相談はこちら
+      </h2>
+      <p>
+        NPO法人の正式な設立前でも、<strong>空き家・住まいのご相談</strong>は受け付けています。<br>
+        「こんなこと聞いてもいいのかな？」という段階から、お気軽にご連絡ください。
+      </p>
+      <p class="small-note">
+        ※現在は設立準備中のため、当面の窓口は株式会社カンワース（つくば拠点）が担当予定です。
+      </p>
+      <div class="contact-channels">
+        <!-- メールアドレスは実際に使用するものに変更してください -->
+        <a class="btn-outline" href="mailto:info@kan-worth.co.jp">メールで相談する</a>
+        <a class="btn-outline" href="tel:05068612342">電話して相談する</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2025 NPO法人（仮称）空き家・住まいサポートネット / 準備会.<br>
+  設立内容は変更となる場合があります。最新情報は本ページにてお知らせいたします。
+</footer>
+
+</body>
+</html>
